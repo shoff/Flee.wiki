@@ -25,9 +25,9 @@ Flee is an expression parser and evaluator for the .NET framework. It allows you
 Examples to learn how to create and evaluate expressions.
 Language Reference for information on the expression language.
 Frequently Asked Questions about using Flee.
-Article on CodeProject for a more detailed overview.
+[Article](https://www.codeproject.com/Articles/19768/Flee-Fast-Lightweight-Expression-Evaluator) on CodeProject for a more detailed overview.
 
 #### License
 Flee is licensed under the [LGPL](https://opensource.org/licenses/LGPL-3.0). This means that as long as you dynamically link (ie: add a reference) to the officially released assemblies, you can use it in commercial and non-commercial applications.
-Last edited Jun 17, 2009 at 12:23 PM by ECiloci, version 36
-https://www.codeproject.com/Articles/19768/Flee-Fast-Lightweight-Expression-Evaluator
+
+**Last edited Jun 17, 2009 at 12:23 PM by ECiloci, version 36**
