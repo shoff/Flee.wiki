@@ -11,9 +11,9 @@ Actually, I would like to do this in order to be able to cast the type of variab
 I cannot know the type within the event "ruleContext.Variables.ResolveVariableType". 
 
 I would like to add these prefix to be able to make something like this:
-no prefix: double
-$xxx : double[]
-@xxx : etc.
+`no prefix: double`
+`$xxx : double[]`
+`@xxx : etc.`
 I think it could be in the files: RegExp.vb, or CharacterElement.vb, but I'm afraid to make a change that could break everything... 
 
 Thanks a lot if you have an idea. :) 
