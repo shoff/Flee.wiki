@@ -36,4 +36,5 @@ result = engine.GetResult<int>("c");
 #### Another example
 
 Here is an example project that shows how to use the `CalculationEngine` to implement a simple templating system. It reads a template file which has marked up tags such as `Mr. <FullName>, you owe <Debt>`. Once all the tags are loaded, it asks the user to enter an expression for each tag. Since we are using the calculation engine, the expression for each tag can reference the result of other tag expressions. Once all the expressions are entered, the `CalculationEngine` does a recalculate. The program then substitutes the result of each tag into the template and outputs the result.
+
 **Last edited Feb 28, 2009 at 1:24 PM by ECiloci, version 13**
