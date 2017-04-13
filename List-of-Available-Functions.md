@@ -4,18 +4,20 @@ Great Library! I was wondering if there is a way to get a list of all the availa
 ---
 **ECiloci Coordinator Feb 5, 2008 at 9:49 PM**
 Sure, I can put some accessor methods on the Imports which will return all the available methods in a particular namespace. I assume that you're fine with getting MethodInfo instances back?
- 
+
 ---
 **sbrickler Feb 5, 2008 at 10:33 PM**
 Yes, that would be great! 
-On a related note, I am assuming you are using reflection to get type information for expression owners and variables?? We often have types in which we use a customtypedescriptor. This allows us to change the view of the instance in the propertygrid control. For instance, we can hide certain properties or add dynamic properties. It may be a good enhancement to use the Typedescriptor object to get the properties of the expression owner or variables. That way expressions can see this changed view of the object. The great thing about Typedescriptor is that if a customtypedescriptor is not found for the type info it will return is the same results as reflection. Of course, you may already be doing this, I haven't had a change to review the source on this.
+On a related note, I am assuming you are using reflection to get type information for expression owners and variables? We often have types in which we use a customtypedescriptor. This allows us to change the view of the instance in the propertygrid control. For instance, we can hide certain properties or add dynamic properties. It may be a good enhancement to use the `Typedescriptor` object to get the properties of the expression owner or variables. That way expressions can see this changed view of the object. The great thing about `Typedescriptor` is that if a customtypedescriptor is not found for the type info it will return is the same results as reflection. Of course, you may already be doing this, I haven't had a change to review the source on this.
 
 ---
 **ECiloci Coordinator Feb 6, 2008 at 9:23 PM**
 Thanks for the tip. That would allow lots of flexibility. I just have to check out how you get the value of a dynamic property. Is it just a static function call on the `TypeDescriptor`?
+
 ---
 **sbrickler Feb 6, 2008 at 11:16 PM**
 `Typedescriptor` works very much like refection. Actually .net data binding uses it. There isn't anything in particular needed to read dynamic properties per-se. Dynamic properties can be created by implement a `TypeDescriptonProvider` for the type of a `CustomTypeDescriptor`. Once implemented on the class all is needed is a call to `TypeDescriptor.GetProperties` and the properties are provided to you as a propertydescriptor object (similar to PropertyInfo). Even If you call `Typedescriptor.GetProperties` on a class that doesn't have a TypeDescriptionProvider it will just return the properties as reflection would. Here is a great article on [implementing dynamic properties:](http://msdn.microsoft.com/msdnmag/issues/05/05/NETMatters/)
+
 ---
 **ECiloci Coordinator Feb 20, 2008 at 9:20 PM**
 Flee-0.9.17.1 now supports nested namespaces and also exposes the various imports of an expression.
